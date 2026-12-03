@@ -1,12 +1,8 @@
 # AI Inspector
 
-AI Inspector helps engineers review construction work using site evidence, drawings and building models. It combines a Vue workspace, an IFC/PDF viewer, Python inspection services and a scripted Unitree Go2 simulation.
+AI Inspector is a construction inspection prototype that combines computer vision, agent-based workflows and building models. It brings site evidence, drawings and inspection findings into a web workspace, with a scripted Unitree Go2 simulation for RGB-D capture.
 
-The current version is independently reworked and developed by Egor Pichugin, with substantial changes to the backend workflows, web workspace and Go2 inspection integration.
-
-**[Open the hosted demo](https://inspector.campuscompile.eu/demo)** · [Run locally](#start-on-windows) · [Publication checks](docs/publication-validation.md)
-
-The hosted demo presents the earlier deployed walkthrough. This repository contains later development, including the Vue workspace and Go2 integration; run it locally to explore the current version.
+[Run locally](#start-on-windows) · [Publication checks](docs/publication-validation.md)
 
 ## What is included
 
@@ -115,6 +111,6 @@ Third-party notices and bundled dependency licenses are preserved, including tho
 
 ## Project background
 
-This version builds on the original [AI Construction Inspector project](https://github.com/TykhinBiriukov/ai-construction-inspector). Original project contributors: Tykhin Biriukov, Egor Pichugin and Oleg Kulikov. The current independently reworked version is maintained here by Egor Pichugin.
+This version builds on the original [AI Construction Inspector project](https://github.com/TykhinBiriukov/ai-construction-inspector). Original project contributors: Tykhin Biriukov, Egor Pichugin and Oleg Kulikov. Current development is maintained here by Egor Pichugin.
 
 See the [original overview](UPSTREAM.md), [snapshot provenance](docs/repository-snapshot.md) and component documentation for the earlier project history and retained attribution.

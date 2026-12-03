@@ -24,7 +24,6 @@
 
 | Demo | Link |
 |---|---|
-| Web demo | [Open AI Inspector](https://inspector.campuscompile.eu/demo) |
 | Demo walkthrough | [Explore the three scenarios](ai_inspector/docs/guided-demo.md#reviewer-quick-start) |
 | Repository demo | [Run the prepared example without an API key](demo/README.md) |
 
@@ -135,7 +134,7 @@ python3 demo/run.py --verify-output demo-output
 
 ## Demo walkthrough
 
-[Open AI Inspector](https://inspector.campuscompile.eu/demo) and choose an example in the left sidebar. Each example opens a details dialog where you can inspect and download its source files before choosing the next action. Files, Tasks and Capture Devices start collapsed and remain available for your own work.
+On a locally configured installation, open the document/chat workspace and choose an example in the left sidebar. Each example opens a details dialog where you can inspect and download its source files before choosing the next action. Files, Tasks and Capture Devices start collapsed and remain available for your own work.
 
 | Choose | Explore | Product value |
 |---|---|---|
@@ -368,7 +367,7 @@ The numerical foundations include [volumetric depth fusion](https://graphics.sta
 
 ## Reproducible setup
 
-For the product walkthrough, [open the hosted demo](https://inspector.campuscompile.eu/demo). For development and new processing, the [step-by-step setup guide](docs/reproducible-setup.md) explains environments, credentials, startup order and workflow inputs.
+For development and new processing, the [step-by-step setup guide](docs/reproducible-setup.md) explains environments, credentials, startup order and workflow inputs.
 
 | Workflow | Guide |
 |---|---|

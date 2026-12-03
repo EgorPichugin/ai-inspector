@@ -2,7 +2,7 @@
 
 ## Reviewer quick start
 
-1. Open [the hosted workspace](https://inspector.campuscompile.eu/demo). No token is needed. Each browser receives a persistent scoped cookie and can chat, use examples and assign capture to Bob device in the same project and queue as Control Room.
+1. On a local installation with prepared examples enabled, open `/ui/demo.html`. Each browser receives a persistent scoped cookie and can chat, use examples and assign capture to Bob device in the same project and queue as Control Room.
 2. In the left sidebar, choose **Model & site photos**, **Drawing & installation** or **Construction progress**. A details dialog explains the example and lets you inspect its source files; the model example opens `room.ifc` first.
 3. For a **Prepared inputs** example, choose **Use these inputs** to attach its files and prepare the task. With a configured model, **Analyze these inputs** submits a new analysis request. Uploaded inputs alone do not establish a successful analysis.
 4. For a recorded example, choose **Show example result**. Inspect the model and source images, switch between the drawing photographs or explore the saved weekly timeline. Window observations are curated; Progress4D uses rendered surveys and a prepared seventh scene.
@@ -19,16 +19,6 @@ The existing GCP backend polls `main` with `inspector-backend-update.timer`.
 Demo uses the real project, database, connected phone and capture queue. It does not create isolated projects or duplicate backend applications. `POST /v1/demo/session` grants a signed HttpOnly cookie scoped to that browser's conversations. Any visitor can assign a new capture to Bob device; Control Room sees those assignments. Public visitors cannot list private/operator conversations, access another browser's files or import private capture sessions. Prepared example sources remain available to all visitors.
 
 Operator sign-in in Control Room uses its separate Secure, HttpOnly cookie and also applies to Demo in that browser. Both cookies persist for 30 days. No operator token is returned to anonymous visitors or stored in localStorage. Browser writes require the configured Origin; bearer device/API authentication is unchanged. The old `/public-demo/*` isolated-project endpoints remain unavailable.
-
-## Automated HTTP checks
-
-For a script-based availability check, send a descriptive application User-Agent:
-
-```sh
-curl -fL -A 'AI-Inspector-Repository-Review/1.0' https://inspector.campuscompile.eu/demo
-```
-
-Cloudflare can reject the default Python `urllib` User-Agent with HTTP 403 / error 1010 (Browser Integrity Check). On 3 November 2026, the default urllib request was rejected while curl, a browser, and the descriptive application User-Agent received HTTP 200. A browser identity is not required. See [Cloudflare error 1010](https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1010/). HTTP 200 verifies page availability only; use the walkthrough above to inspect a result.
 
 ## Self-hosting the prepared walkthrough
 
