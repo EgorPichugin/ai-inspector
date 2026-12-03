@@ -1,8 +1,12 @@
 # AI Inspector
 
-Local development snapshot of a construction inspection workspace, with a Vue interface, IFC/PDF viewer, Python API and a scripted Unitree Go2 simulation.
+AI Inspector helps engineers review construction work using site evidence, drawings and building models. It combines a Vue workspace, an IFC/PDF viewer, Python inspection services and a scripted Unitree Go2 simulation.
 
-This repository includes the current local changes to the [team project](https://github.com/TykhinBiriukov/ai-construction-inspector). It is an independent development copy. Team authors: Tykhin Biriukov, Egor Pichugin and Oleg Kulikov. See the [original project overview](UPSTREAM.md), [snapshot provenance](docs/repository-snapshot.md) and component documentation for details.
+The current version is independently reworked and developed by Egor Pichugin, with substantial changes to the backend workflows, web workspace and Go2 inspection integration.
+
+**[Open the hosted demo](https://inspector.campuscompile.eu/demo)** · [Run locally](#start-on-windows) · [Publication checks](docs/publication-validation.md)
+
+The hosted demo presents the earlier deployed walkthrough. This repository contains later development, including the Vue workspace and Go2 integration; run it locally to explore the current version.
 
 ## What is included
 
@@ -108,3 +112,9 @@ Keep API keys in the ignored `.env` or service environment. Installed dependenci
 The production deployment workflow is manual and additionally gated by the repository variable `INSPECTOR_DEPLOY_ENABLED=true`. Publishing code does not configure hosting or its secrets. Review the [deployment guide](ai_inspector/docs/cloudflare-deployment.md) before enabling it.
 
 Third-party notices and bundled dependency licenses are preserved, including those inside the Go2 archive. This snapshot adds no new license grant for the team application code.
+
+## Project background
+
+This version builds on the original [AI Construction Inspector project](https://github.com/TykhinBiriukov/ai-construction-inspector). Original project contributors: Tykhin Biriukov, Egor Pichugin and Oleg Kulikov. The current independently reworked version is maintained here by Egor Pichugin.
+
+See the [original overview](UPSTREAM.md), [snapshot provenance](docs/repository-snapshot.md) and component documentation for the earlier project history and retained attribution.
