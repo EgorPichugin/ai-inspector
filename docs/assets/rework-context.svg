@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="250" viewBox="0 0 1000 250" role="img" aria-labelledby="title desc">
+  <title id="title">$31.3 billion in estimated U.S. construction rework, 2018</title>
+  <desc id="desc">PlanGrid and FMI estimated 31.3 billion U.S. dollars in construction rework linked to poor project data and communication in 2018. Historical industry context, not measured AI Inspector savings or the cost of inspection delays.</desc>
+  <rect width="1000" height="250" rx="14" fill="#fff3df"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#192b3a">
+    <text x="36" y="49" font-size="20" letter-spacing="2">THE COST OF DISCONNECTED INFORMATION</text>
+    <text x="32" y="157" font-size="100" font-weight="700" letter-spacing="-5">$31.3B</text>
+    <g font-size="27">
+      <text x="415" y="100">Estimated U.S. construction rework</text>
+      <text x="415" y="137">linked to poor project data</text>
+      <text x="415" y="174">and communication.</text>
+    </g>
+    <text x="36" y="219" font-size="18" fill="#5a4d37">2018 · PlanGrid / FMI · Historical industry estimate, not measured product savings</text>
+  </g>
+</svg>

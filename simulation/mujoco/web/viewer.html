@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Inspector · Go2</title>
+<style>
+  :root { color-scheme: dark; font: 15px/1.5 system-ui, sans-serif; color: #f2f5f6; background: #11181d; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { max-width: 1480px; padding: clamp(16px, 4vw, 48px); margin: auto; }
+  header { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
+  h1, h2, p { margin: 0; }
+  header p { color: #94cdb8; font-size: .9rem; font-weight: 600; }
+  h1 { font-size: clamp(1.7rem, 3vw, 2.6rem); letter-spacing: -.035em; }
+  h2 { font-size: 1.05rem; }
+  button { background: #222d33; color: inherit; border: 1px solid #35464d; border-radius: 7px; padding: 8px 13px; font: inherit; cursor: pointer; }
+  button:hover:enabled { background: #314249; }
+  button:disabled { opacity: .45; cursor: default; }
+  button:focus-visible { outline: 2px solid #90ebc5; outline-offset: 3px; }
+  #run { background: #9ce7ca; color: #10251c; font-weight: 700; border-color: #9ce7ca; }
+  #run:hover:enabled { background: #bbf3dc; }
+  #layout { display: grid; grid-template-columns: minmax(0, 2.35fr) minmax(244px, 1fr); gap: 16px; }
+  section, aside { border: 1px solid #344149; background: #192229; border-radius: 10px; overflow: hidden; }
+  #stage { width: 100%; height: clamp(300px, 62vh, 700px); display: block; touch-action: none; cursor: grab; }
+  #stage:active { cursor: grabbing; }
+  .row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .toolbar { padding: 10px 14px; justify-content: space-between; }
+  .muted { color: #bbcad0; font-size: .86rem; }
+  #capture { aspect-ratio: 4/3; background: #10171c; display: grid; place-items: center; padding: 14px; text-align: center; }
+  #capture img { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
+  #capture:has(img:not([hidden])) { padding: 0; }
+  [hidden] { display: none !important; }
+  aside h2, #settings { padding: 12px; }
+  #settings { display: grid; gap: 10px; }
+  button[aria-pressed=true] { border-color: #83cea9; color: #adebcf; }
+  #activity { margin: 16px 0 0; display: flex; justify-content: space-between; gap: 12px; }
+  progress { display: block; width: 100%; height: 5px; margin: 8px 0 0; accent-color: #9ce7ca; }
+  #err { margin-top: 12px; color: #ffb8aa; }
+  @media (max-width: 800px) {
+    #layout { grid-template-columns: 1fr; }
+    #capture { max-height: 360px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><p>AI Inspector · Unitree Go2</p><h1>Съёмка окна</h1></div>
+    <div class="row"><button id="view-mode" disabled>Вид сверху</button><button id="run" disabled>Запустить съёмку</button><button id="pause" disabled>Пауза</button></div>
+  </header>
+  <div id="layout">
+    <section aria-label="Интерактивная сцена">
+      <canvas id="stage" aria-label="Go2 и две комнаты"></canvas>
+      <div class="row toolbar">
+        <span id="camera-help" class="muted">Перетаскивай мышью, чтобы осмотреться</span>
+        <div class="row">
+          <button type="button" id="shell" aria-pressed="true" hidden>Потолок и правая стена</button>
+          <button type="button" id="reset">Сбросить камеру</button>
+        </div>
+      </div>
+    </section>
+    <aside aria-label="Кадры с камеры Go2">
+      <h2>Камера Go2</h2>
+      <div id="capture">
+        <p id="empty" class="muted">Здесь появится кадр после первой остановки у окна.</p>
+        <img id="snapshot" alt="" hidden>
+      </div>
+      <div id="settings">
+        <div class="row" id="captures" aria-label="Номер кадра"></div>
+        <div class="row" aria-label="Вид кадра">
+          <button id="photo" aria-pressed="true">Фото</button>
+          <button id="depth" aria-pressed="false">Глубина</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <div id="activity"><span id="status" role="status">Загрузка сцены…</span><span id="counter" class="muted">0 / 3 кадров</span></div>
+  <progress id="progress" aria-label="Ход съёмки" value="0" max="1"></progress>
+  <p id="err" role="alert" hidden></p>
+</main>
+<!-- LICENSES -->
+<script type="application/json" id="simulation"><!-- DATA --></script>
+<script>/* BUNDLE */</script>
+</body>
+</html>
